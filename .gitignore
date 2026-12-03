@@ -2,6 +2,7 @@
 node_modules/
 frontend/node_modules/
 frontend/.next/
+frontend/.next-pages/
 frontend/out/
 .next/
 dist/
