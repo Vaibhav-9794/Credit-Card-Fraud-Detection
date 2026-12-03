@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --accent-from: #7c3aed;
+  --accent-via: #4f46e5;
+  --accent-to: #2563eb;
+  --accent-shadow: rgba(99, 102, 241, 0.28);
+}
+
+[data-theme="cyber-indigo"] {
+  --accent-from: #4f46e5;
+  --accent-via: #3b82f6;
+  --accent-to: #06b6d4;
+  --accent-shadow: rgba(56, 189, 248, 0.28);
+}
+
+[data-theme="emerald-shield"] {
+  --accent-from: #059669;
+  --accent-via: #0d9488;
+  --accent-to: #0284c7;
+  --accent-shadow: rgba(16, 185, 129, 0.28);
+}
+
+body {
+  background-color: #050816;
+  color: #f1f5f9;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-slate-900/55 backdrop-blur-xl shadow-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200 hover:border-violet-400/30 hover:bg-slate-900/70 hover:shadow-glow;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-400/70 focus:ring-2 focus:ring-sky-500/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+    background-image: linear-gradient(to right, var(--accent-from), var(--accent-via), var(--accent-to));
+    box-shadow: 0 10px 25px -5px var(--accent-shadow);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/10 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}

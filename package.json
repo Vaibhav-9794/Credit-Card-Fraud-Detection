@@ -1,0 +1,12 @@
+{
+  "name": "creditguard-ai-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start",
+    "typecheck": "npm --prefix frontend exec -- tsc -p frontend/tsconfig.json --noEmit"
+  }
+}
